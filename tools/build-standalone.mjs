@@ -1,0 +1,9 @@
+// Bundles everything into dist/galefall.html: one file that runs from disk, with no server and no network access.
+// Needs esbuild once at build time: npm i --no-save esbuild   (or set ESBUILD=/path/to/node_modules/esbuild/lib/main.js)
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), R = (f, e = 'utf8') => fs.readFileSync(path.join(root, f), e), esbuild = await import(process.env.ESBUILD ? pathToFileURL(process.env.ESBUILD) : 'esbuild').catch(() => { console.error('esbuild is needed to build: npm i --no-save esbuild'); process.exit(1); });
+const out = await (esbuild.build || esbuild.default.build)({ entryPoints: [path.join(root, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2021', write: false, charset: 'utf8', legalComments: 'none', alias: { three: path.join(root, 'vendor/three.module.min.js') } });
+const js = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), css = R('css/style.css').replace(/url\(\.\.\/(assets\/[^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${R(f, null).toString('base64')})`);
+const notice = `<!--\nGalefall. Bundles three.js r170 (MIT) and the Saira fonts (SIL OFL 1.1).\n\n${R('vendor/LICENSE')}\n\n${R('assets/fonts/OFL.txt')}\n-->`.replace(/--(?!>$)/g, (m, i, s) => (s.startsWith('<!--', i - 2) ? m : '- -'));
+const html = R('index.html').replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '').replace(/<script type="module"[^>]*><\/script>/, () => `<script>${js}</script>\n${notice}`);
+fs.mkdirSync(path.join(root, 'dist'), { recursive: true }); fs.writeFileSync(path.join(root, 'dist/galefall.html'), html); console.log(`dist/galefall.html ${(html.length / 1e6).toFixed(2)} MB`);

@@ -1,0 +1,20 @@
+// Cosmetic catalogue: original characters, gliders and Breaker finishes with unlock levels.
+export const OUTFITS = [
+  { id: 'scout', name: 'Tamsin Reed', desc: 'Coastal scout who maps the Gale for a living.', lvl: 1, skin: 0xe0a987, hair: 0x7a3b22, top: 0xd1543d, top2: 0xf0e2c8, pants: 0x46606a, boots: 0x5b4030, accent: 0xe9b44c, head: 'pony', body: 'jacket', back: 'pack' },
+  { id: 'mechanic', name: 'Boro Vance', desc: 'Keeps Copperline running with tape and optimism.', lvl: 1, skin: 0x8a5a3c, hair: 0x211a17, top: 0xe0a63a, top2: 0x39464b, pants: 0x39464b, boots: 0x2c2a28, accent: 0xd1543d, head: 'cap', body: 'overall', back: 'none' },
+  { id: 'ranger', name: 'Isla Thorne', desc: 'Thornwood ranger. Hears a twig snap at eighty metres.', lvl: 1, skin: 0xc98d68, hair: 0x2d2320, top: 0x5d7f57, top2: 0xcdb68a, pants: 0x6d5a3e, boots: 0x3f3026, accent: 0xe9b44c, head: 'widehat', body: 'jacket', back: 'roll' },
+  { id: 'diver', name: 'Kaito Marsh', desc: 'Salvage diver from Saltwick.', lvl: 3, skin: 0xe6b996, hair: 0x1f2326, top: 0x2f7f86, top2: 0x1f2f36, pants: 0x1f2f36, boots: 0x1b2226, accent: 0xf0b44c, head: 'goggles', body: 'suit', back: 'tank' },
+  { id: 'courier', name: 'Pip Calloway', desc: 'Delivers anything, anywhere, mostly in one piece.', lvl: 5, skin: 0xf0c4a0, hair: 0xe08a3a, top: 0x7fc0b8, top2: 0xf5efe0, pants: 0xc98f4b, boots: 0xf5efe0, accent: 0xd1543d, head: 'beanie', body: 'jacket', back: 'pack' },
+  { id: 'warden', name: 'Bastion Warden', desc: 'Old armour, older grudge.', lvl: 8, skin: 0x9c6b4a, hair: 0x4a4038, top: 0x8d8573, top2: 0x5c4a3a, pants: 0x4a4038, boots: 0x38302a, accent: 0xb4583f, head: 'helmet', body: 'armor', back: 'cape' },
+  { id: 'signal', name: 'Echo Nine', desc: 'Array technician. The hood blocks the static.', lvl: 11, skin: 0x6e4630, hair: 0x1a1614, top: 0xe6e8e2, top2: 0xd9822f, pants: 0x4b565a, boots: 0xe6e8e2, accent: 0x67e0c8, head: 'hood', body: 'suit', back: 'antenna' },
+  { id: 'corsair', name: 'Marrow Quill', desc: 'Claims the wreck was like that when they arrived.', lvl: 14, skin: 0xd59f7a, hair: 0xe8e0d0, top: 0x6b2f3a, top2: 0xe9dcc0, pants: 0x2f3338, boots: 0x3a2a20, accent: 0xe9b44c, head: 'bandana', body: 'coat', back: 'none' },
+  { id: 'harvest', name: 'Auntie Goldenrod', desc: 'Undefeated at the county fair. And everywhere else.', lvl: 18, skin: 0xa8734f, hair: 0xb8b0a4, top: 0xd98f3f, top2: 0x5d7f57, pants: 0x5a6f86, boots: 0x6b4a30, accent: 0xf5efe0, head: 'widehat', body: 'overall', back: 'basket' },
+  { id: 'glass', name: 'Stormglass', desc: 'What the Gale leaves behind when it changes its mind.', lvl: 23, skin: 0x7fd0c8, hair: 0xbff0e6, top: 0x3f8f98, top2: 0x9fe6da, pants: 0x2c5f6a, boots: 0x9fe6da, accent: 0xff7a55, head: 'crest', body: 'armor', back: 'fins', glow: 0.25 },
+  { id: 'ember', name: 'Cinderwake', desc: 'Walked out of the storm wall. Did not explain.', lvl: 28, skin: 0x3a2a28, hair: 0xff8a4a, top: 0x4a2622, top2: 0xff7a3a, pants: 0x2c1c1a, boots: 0x1f1514, accent: 0xffb45a, head: 'crest', body: 'coat', back: 'cape', glow: 0.35 },
+  { id: 'relic', name: 'The Lanternkeeper', desc: 'Reserved for those who outlast everything.', lvl: 35, skin: 0xd8b48a, hair: 0x2a2622, top: 0xe9b44c, top2: 0xf5efe0, pants: 0x46382a, boots: 0xe9b44c, accent: 0xd1543d, head: 'helmet', body: 'armor', back: 'lantern', glow: 0.15 },
+];
+export const GLIDERS = [
+  { name: 'Canvas Wing', lvl: 1, a: 0xf0e2c8, b: 0xd1543d }, { name: 'Tidecutter', lvl: 4, a: 0x3f8f98, b: 0xf5efe0 }, { name: 'Goldleaf', lvl: 9, a: 0xe9b44c, b: 0x5d7f57 },
+  { name: 'Night Mail', lvl: 15, a: 0x39464b, b: 0xf0b44c }, { name: 'Coral Ray', lvl: 21, a: 0xe8785a, b: 0x7fc0b8 }, { name: 'Galebreaker', lvl: 30, a: 0x4a2622, b: 0xff8a4a },
+];
+export const TOOLS = [{ name: 'Issue Breaker', lvl: 1, a: 0xd1543d, b: 0x8c9698 }, { name: 'Verdigris', lvl: 6, a: 0x3f8f7a, b: 0xc98f4b }, { name: 'Bone White', lvl: 12, a: 0xf0ece0, b: 0x59666a }, { name: 'Goldhead', lvl: 20, a: 0x39464b, b: 0xf0b44c }, { name: 'Emberforged', lvl: 26, a: 0x2c1c1a, b: 0xff7a3a, e: 1 }];

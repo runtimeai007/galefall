@@ -1,0 +1,7 @@
+{ "name": "galefall", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Galefall - an original browser battle royale. No server, no install, no paid services.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/sim.test.mjs",
+    "build": "node tools/build-standalone.mjs"
+  } }

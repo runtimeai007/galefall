@@ -1,0 +1,4 @@
+// Runs all headless checks in parallel processes. Usage: npm test
+import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import os from 'node:os';
+const f = (n) => fileURLToPath(new URL(n, import.meta.url)), jobs = [['unit.mjs'], ['match.mjs', 1, 39], ['match.mjs', 2, 39], ['match.mjs', 3, 24], ['match.mjs', 4, 14], ['match.mjs', 5, 24, 1.6]]; let bad = 0; const next = async () => { let j; while ((j = jobs.shift())) await new Promise((r) => { const p = spawn(process.execPath, [f(j[0]), ...j.slice(1).map(String)], { stdio: 'inherit' }); p.on('exit', (c) => { if (c) bad++; r(); }); }); };
+await Promise.all(Array.from({ length: Math.max(1, Math.min(4, os.cpus().length - 1)) }, next)); console.log(bad ? `${bad} job(s) failed` : 'All headless checks passed'); process.exit(bad ? 1 : 0);

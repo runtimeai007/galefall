@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script></head><body><canvas id="c"></canvas><script type="module">
+import { createIsland } from '../src/sim/island.js'; import { GameView } from '../src/view/gameview.js'; import { Match } from '../src/sim/match.js'; import * as THREE from 'three';
+const q=new URLSearchParams(location.search).get('q')||'high'; const t0=performance.now(); const env=createIsland(); const t1=performance.now(); const gv=new GameView(document.getElementById('c'),env,q); for(const s of gv.load());
+window.gv=gv;window.env=env;window.THREE=THREE;window.Match=Match; window.times=[t1-t0,performance.now()-t1];
+window.shot=(x,y,z,yaw,pitch,fov=70)=>{gv.time+=.5;gv.cam.position.set(x,y,z);gv.cam.rotation.set(pitch,yaw,0,'YXZ');gv.cam.fov=fov;gv.cam.updateProjectionMatrix();gv.cam.updateMatrixWorld();gv.updateStatic(.016,new THREE.Vector3(x-Math.sin(yaw)*20,y,z-Math.cos(yaw)*20));gv.render();return gv.stats};
+window.lobby=(i,w,yaw=-1.9,side=0)=>{gv.lobby(i%12,0);gv.setHeroWeapon(w,3);gv.heroYaw=yaw;gv.side=side;for(let k=0;k<20;k++)gv.updateLobby(.05,side);gv.render();return gv.stats};
+window.play=(secs,seed=1)=>{if(!window.m){window.m=new Match(env,{bots:39,difficulty:'standard',seed,player:{name:'You',outfit:0,glider:0,toolSkin:0}});gv.start(m)}for(let t=0;t<secs;t+=1/30)m.tick(1/30);};
+window.follow=(k,yawOff=0,pitch=-.12,n=30)=>{const c=m.chars.filter(c=>c.alive&&c!==m.player)[k];const V={focus:c,mode:'spectate',settings:{fov:75,shake:1,reduceMotion:false}};for(let i=0;i<n;i++){m.tick(1/30);V.yaw=c.yaw+yawOff;V.pitch=pitch;if(yawOff){V.mode='play'}gv.update(1/30,m.player,V)}gv.render();return {...gv.stats,mode:c.mode,style:c.bot.style?.id||c.bot.style,alive:m.alive}};
+window.ready=true;</script></body></html>
